@@ -1,0 +1,24 @@
+name: Unpack project
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          if [ ! -f world-swap.zip ]; then echo "nothing to unpack"; exit 0; fi
+          unzip -oq world-swap.zip
+          cp -a world-swap/. .
+          rm -rf world-swap world-swap.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack world-swap"
+          git push
