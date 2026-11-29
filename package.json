@@ -1,0 +1,13 @@
+{
+  "name": "world-swap",
+  "version": "1.0.0",
+  "description": "Minecraft world converter: Java <-> Bedrock (powered by Chunker CLI)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
